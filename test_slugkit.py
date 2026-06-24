@@ -11,3 +11,8 @@ def test_strips_punctuation():
 
 def test_collapses_repeated_separators():
     assert slugify("a   ---  b") == "a-b"
+
+
+def test_folds_accents_to_ascii():
+    # The README advertises this exact behavior, so lock it in.
+    assert slugify("  Café del Mar  ") == "cafe-del-mar"
